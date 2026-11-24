@@ -40,14 +40,16 @@ test("Saturday open, Sunday closed", () => {
   assert.equal(isBookableDate("2026-11-15", NOW), false);
 });
 
-test("past slots and slots inside the 120-minute notice are hidden", () => {
-  // Today 09:00 IST: earliest bookable start is 11:00 IST.
+test("past slots and slots inside the 60-minute notice are hidden", () => {
+  // Today 09:00 IST: earliest bookable start is exactly 10:00 IST.
   const labels = getBookableSlots("2026-11-14", NOW).map((s) => s.label);
-  assert.equal(labels[0], "11:00 AM");
-  assert.ok(!labels.includes("10:00 AM"));
-  assert.ok(!labels.includes("10:30 AM"));
+  assert.equal(labels[0], "10:00 AM");
+  // Today 09:15 IST: 10:00 is inside the notice, so 10:30 comes first.
+  const later = getBookableSlots("2026-11-14", NOW + 15 * 60_000).map((s) => s.label);
+  assert.equal(later[0], "10:30 AM");
+  assert.ok(!later.includes("10:00 AM"));
   // Late in the day: nothing left today.
-  const late = Date.UTC(2026, 10, 14, 11, 0); // 16:30 IST
+  const late = Date.UTC(2026, 10, 14, 11, 1); // 16:31 IST, just past the last slot (17:30) notice
   assert.equal(bookableSlotStarts("2026-11-14", late).length, 0);
   assert.equal(isBookableDate("2026-11-14", late), false);
   // Yesterday is never bookable.
@@ -71,7 +73,7 @@ test("isValidSlotStart accepts only exact, bookable slot starts", () => {
   assert.equal(isValidSlotStart(ok, NOW), true);
   assert.equal(isValidSlotStart(ok + 60_000, NOW), false); // off-grid
   assert.equal(isValidSlotStart(String(ok), NOW), false); // wrong type
-  assert.equal(isValidSlotStart(allSlotStartsForDate("2026-11-14")[0], NOW), false); // past
+  assert.equal(isValidSlotStart(allSlotStartsForDate("2026-11-14")[0], NOW + 15 * 60_000), false); // inside notice
   assert.equal(isValidSlotStart(Date.UTC(2026, 10, 16, 13, 0), NOW), false); // 18:30 IST, after hours
   assert.equal(isValidSlotStart(Date.UTC(2026, 10, 15, 4, 30), NOW), false); // Sunday
   assert.equal(isValidSlotStart(allSlotStartsForDate("2027-01-14")[0], NOW), false); // beyond window

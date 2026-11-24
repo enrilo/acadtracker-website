@@ -18,7 +18,7 @@ export const BOOKING_EVENT = {
 // ---- Scheduling rules ------------------------------------------------------
 export const IST_OFFSET_MINUTES = 330; // UTC+05:30
 export const SLOT_MINUTES = 30;
-export const MIN_NOTICE_MINUTES = 120;
+export const MIN_NOTICE_MINUTES = 60;
 export const BOOKING_WINDOW_DAYS = 60;
 
 /**
