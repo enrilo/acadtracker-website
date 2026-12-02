@@ -61,7 +61,7 @@ export default function PrivacyContent() {
             [<strong key="c">Consultancy employees</strong>, "Contact details, position, branches; address and emergency contact; bank, salary, PF/ESI and tax details; identity documents"],
             [<strong key="d">Users&apos; account data</strong>, "Name, work email, phone, role, branch and permission settings, encrypted password, login and session records, data export records"],
             [<strong key="e">Customer and billing data</strong>, "Consultancy name, GST number, address, branch details, plan, invoices and payments"],
-            [<strong key="f">Website enquiries and walkthrough bookings</strong>, "Name, phone number, email address and message sent through our contact form; name, email address, message and chosen time when you book a walkthrough call"],
+            [<strong key="f">Website enquiries and walkthrough bookings</strong>, "Name, phone number, email address and message sent through our contact form, and the page it was sent from; name, email address, message and chosen time when you book a walkthrough call"],
             [<strong key="h">Website statistics</strong>, "Only if you accept cookies on our website: pages visited, how you found us, browser, device, approximate location and button clicks (see below)"],
             [<strong key="g">Information collected automatically</strong>, "IP address, browser and device details, activity records and server logs (see the next section)"],
           ]}
@@ -92,8 +92,10 @@ export default function PrivacyContent() {
             email address. These counts are kept only in our server&apos;s memory for up to an hour.
           </li>
           <li>
-            <strong>Website contact and booking forms.</strong> When you send the contact form on our website, our form provider
-            (Formspree) receives what you type and your IP address, and passes the message to us. When you book a walkthrough call, your
+            <strong>Website contact and booking forms.</strong> Our contact form, on our website and on each consultancy&apos;s
+            AcadTracker address (such as yourconsultancy.acadtracker.com), sends your message to our form provider, Zoho Forms.
+            When you send it, Zoho receives what you type, your IP address and the address of the page you sent it from,
+            stores your message in India and passes it to us, and emails you an automatic confirmation that we received it. When you book a walkthrough call, your
             name, email address, message and chosen time are used to set up the meeting with Zoho Meeting and to email you a confirmation.
           </li>
           <li>
@@ -142,6 +144,7 @@ export default function PrivacyContent() {
             [<code key="w1">acadtracker-cookie-consent</code>, "Browser storage (local storage), necessary", "Remembers whether you accepted or declined cookies, so the banner doesn't ask again.", "Until you clear your browser data"],
             [<code key="w2">_ga</code>, "Cookie, analytics (Google Analytics), only if you accept", "Tells visits apart, so we can count visitors and see how the website is used.", "Up to 2 years"],
             [<code key="w3">_ga_&lt;ID&gt;</code>, "Cookie, analytics (Google Analytics), only if you accept", "Keeps track of your current visit for the same statistics.", "Up to 2 years"],
+            [<span key="w4">Zoho Forms cookies</span>, "Cookies, strictly necessary, set by Zoho only when you send the contact form", "Set by Zoho when your message reaches it, to keep the form secure (for example, to block forged or automated submissions).", "Set and controlled by Zoho; most last only for your visit"],
           ]}
         />
         <p>
@@ -196,8 +199,7 @@ export default function PrivacyContent() {
             ["Supabase", "Database (hosted in Mumbai, India)"],
             ["Our cloud hosting provider", "Running the AcadTracker application"],
             ["Cloudflare", "Storage of uploaded documents and photos"],
-            ["Zoho", "Sending emails (login codes, notices) and setting up walkthrough calls booked on our website"],
-            ["Formspree", "Receiving messages sent through our website contact form"],
+            ["Zoho", "Sending emails (login codes, notices), receiving messages sent through our contact form (Zoho Forms, stored in India) and setting up walkthrough calls booked on our website"],
             ["Google (Tag Manager and Analytics)", "Website statistics, only if you accept cookies on our website"],
           ]}
         />

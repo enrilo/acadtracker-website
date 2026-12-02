@@ -11,7 +11,6 @@
   },
   "dependencies": {
     "@emotion/styled": "^11.14.1",
-    "@formspree/react": "^3.0.0",
     "@mui/joy": "^5.0.0-beta.52",
     "@mui/material": "^9.0.1",
     "@next/third-parties": "^15.5.18",
