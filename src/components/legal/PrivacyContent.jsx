@@ -279,21 +279,22 @@ export default function PrivacyContent() {
       </Section>
 
       <Section title="Grievance Officer" icon={ICONS.support}>
+        <p><strong>Aunsh Patel</strong>, Co-founder &amp; CEO, Enrilo Technologies</p>
         <p>Email:{" "}
           <span className="font-medium text-[#2563EB] break-all">
-            <a href="mailto:contactus@enrilotechnologies.com">contactus@enrilotechnologies.com</a>
+            <a href="mailto:grievance@enrilotechnologies.com">grievance@enrilotechnologies.com</a>
           </span>
         </p>
         <p>
           Phone:{" "}
           <span className="font-medium text-[#2563EB]">
-            <a href="tel:+917016728055" className="font-medium text-[#2563EB] hover:underline">+91 70167 28055</a>
+            <a href="tel:+917016728055" className="font-medium text-[#2563EB] hover:underline">+91 7016728055</a>
           </span>
         </p>
         <p>
           Whatsapp:{" "}
           <a href="https://wa.me/917016728055" target="_blank" rel="noopener noreferrer" className="font-medium text-[#2563EB] hover:underline">
-            +91 70167 28055
+            +91 7016728055
           </a>
         </p>
         <p>Vadodara, Gujarat, India</p>

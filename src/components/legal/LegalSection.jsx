@@ -50,13 +50,13 @@ export function ContactLines() {
       <p>
         Phone:{" "}
         <span className="font-medium text-[#2563EB]">
-          <a href="tel:+917016728055" className="font-medium text-[#2563EB] hover:underline">+91 70167 28055</a>
+          <a href="tel:+917016728055" className="font-medium text-[#2563EB] hover:underline">+91 7016728055</a>
         </span>
       </p>
       <p>
         Whatsapp:{" "}
         <a href="https://wa.me/917016728055" target="_blank" rel="noopener noreferrer" className="font-medium text-[#2563EB] hover:underline">
-          +91 70167 28055
+          +91 7016728055
         </a>
       </p>
       <p>
