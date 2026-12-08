@@ -1,8 +1,10 @@
 import Link from "next/link";
+import Image from "next/image";
 import { FileCheck2, Bell, FolderClock, ListChecks, CircleCheck, Clock } from "lucide-react";
 import { pageMetadata } from "@/lib/seo-config";
 import BookWalkthroughButton from "@/components/booking/BookWalkthroughButton";
 import TrackedLink from "@/components/TrackedLink";
+import edmissionLogo from "@/assets/images/clients/edmission-consulting-logo.png";
 
 export const metadata = pageMetadata({
   title: { absolute: "AcadTracker | Consultancy Management Software Built for Education Consultants" },
@@ -50,6 +52,16 @@ const STEPS = [
   "Track applications",
   "Monitor visa & payments",
   "Stay on top of follow-ups",
+];
+
+const CLIENTS = [
+  {
+    name: "EdMission Consulting",
+    logo: edmissionLogo,
+    url: "https://www.edmissionconsulting.com/",
+    description: "Global university admissions consultancy with 23+ years of experience and 15,000+ students placed in top universities worldwide.",
+    location: "Mumbai · Surat · Vadodara · USA · UAE",
+  },
 ];
 
 export default function Home() {
@@ -225,6 +237,50 @@ export default function Home() {
                 </div>
                 <p className="mt-3 font-medium text-ink">{step}</p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="divider-perforated" />
+      </div>
+
+      {/* CLIENTELE */}
+      <section className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div className="mx-auto max-w-5xl text-center">
+          <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
+            Trusted by Education Consultancies
+          </h2>
+          <p className="mt-4 text-muted">
+            Consultancies that run their day-to-day on AcadTracker.
+          </p>
+
+          <div className="mt-10 flex flex-wrap justify-center gap-6">
+            {CLIENTS.map((client) => (
+              <a
+                key={client.name}
+                href={client.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${client.name} (opens in a new tab)`}
+                className="card-lift flex w-full max-w-sm flex-col items-center rounded-xl border border-slate-line bg-white p-6 sm:p-8"
+              >
+                <Image
+                  src={client.logo}
+                  alt={`${client.name} logo`}
+                  className="h-auto w-full max-w-[260px]"
+                  sizes="260px"
+                />
+                <p className="mt-5 font-semibold text-ink">{client.name}</p>
+                <p className="mt-2 text-sm text-muted">{client.description}</p>
+                <p className="mt-3 font-mono text-[11px] uppercase tracking-wider text-muted">
+                  {client.location}
+                </p>
+                <span className="mt-4 text-sm font-semibold text-blue">
+                  Visit website &rarr;
+                </span>
+              </a>
             ))}
           </div>
         </div>
