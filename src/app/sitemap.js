@@ -9,8 +9,8 @@ export default function sitemap() {
     { path: "/pricing", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-10-14" },
     { path: "/contact-us", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-09-17" },
     { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-12-08" },
-    { path: "/terms-and-conditions", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-10-18" },
-    { path: "/terms-of-service", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-10-18" },
+    { path: "/terms-and-conditions", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-12-08" },
+    { path: "/terms-of-service", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-12-08" },
   ];
 
   return routes.map((route) => ({
