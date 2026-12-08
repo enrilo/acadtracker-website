@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Section, Bullets, LegalTable, ContactLines } from "./LegalSection";
-import { ICONS, LAST_UPDATED } from "./legalIcons";
+import { ICONS, TERMS_LAST_UPDATED } from "./legalIcons";
 
 // The AcadTracker terms. Both /terms-of-service and /terms-and-conditions show
 // this, so the two pages can never disagree. Same text as masteradmin and
@@ -12,7 +12,7 @@ export default function TermsContent() {
       <Section title="Effective Date" icon={ICONS.clock}>
         <Bullets>
           <li>These Terms are effective as of <span className="font-bold">September 6, 2026</span>.</li>
-          <li>Last updated on <span className="font-bold">{LAST_UPDATED}</span>.</li>
+          <li>Last updated on <span className="font-bold">{TERMS_LAST_UPDATED}</span>.</li>
           <li>Our Terms of Service and Terms and Conditions are the same document.</li>
         </Bullets>
       </Section>

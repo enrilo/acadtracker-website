@@ -26,4 +26,6 @@ export const ICONS = {
   alert: "M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z",
 };
 
-export const LAST_UPDATED = "December 3, 2026";
+// Each page shows its own date, so a change to one doesn't date the other.
+export const PRIVACY_LAST_UPDATED = "December 8, 2026";
+export const TERMS_LAST_UPDATED = "December 3, 2026";
