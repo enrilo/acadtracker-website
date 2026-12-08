@@ -120,7 +120,7 @@ export default function Header() {
             href="/terms-and-conditions"
             className="rounded-lg px-3 py-3 text-sm text-muted"
           >
-            Terms &amp; conditions
+            Terms &amp; Conditions
           </Link>
           <BookWalkthroughButton
             location="header_mobile"
