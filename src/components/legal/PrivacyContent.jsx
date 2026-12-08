@@ -213,8 +213,8 @@ export default function PrivacyContent() {
       <Section title="Where Data Is Stored" icon={ICONS.globe}>
         <p>
           The AcadTracker database, which holds every record, and all uploaded documents and photos are hosted in{" "}
-          <strong>India (Mumbai)</strong>. We are moving our remaining hosting and website form to providers in India, and will
-          update this section when that is complete.
+          <strong>India (Mumbai)</strong>. We are moving our remaining hosting to a provider in India, and will update this section
+          when that is complete.
           Website statistics, collected only if you accept cookies on our website, are processed by Google and may be stored outside
           India.
           We do not transfer personal data to any country restricted by the Central Government under section 16 of the DPDP Act. If
