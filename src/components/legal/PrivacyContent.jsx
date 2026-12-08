@@ -15,7 +15,7 @@ export default function PrivacyContent() {
     <>
       <Section title="Effective Date" icon={ICONS.clock}>
         <Bullets>
-          <li>This Privacy Policy is effective as of <span className="font-bold">September 6, 2026</span>.</li>
+          <li>This Privacy Policy is effective as of <span className="font-bold">November 8, 2026</span>.</li>
           <li>Last updated on <span className="font-bold">{PRIVACY_LAST_UPDATED}</span>.</li>
         </Bullets>
       </Section>

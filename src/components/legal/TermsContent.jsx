@@ -11,7 +11,7 @@ export default function TermsContent() {
     <>
       <Section title="Effective Date" icon={ICONS.clock}>
         <Bullets>
-          <li>These Terms are effective as of <span className="font-bold">September 6, 2026</span>.</li>
+          <li>These Terms are effective as of <span className="font-bold">November 8, 2026</span>.</li>
           <li>Last updated on <span className="font-bold">{TERMS_LAST_UPDATED}</span>.</li>
           <li>Our Terms of Service and Terms and Conditions are the same document.</li>
         </Bullets>
