@@ -27,5 +27,5 @@ export const ICONS = {
 };
 
 // Each page shows its own date, so a change to one doesn't date the other.
-export const PRIVACY_LAST_UPDATED = "December 8, 2026";
-export const TERMS_LAST_UPDATED = "December 8, 2026";
+export const PRIVACY_LAST_UPDATED = "December 12, 2026";
+export const TERMS_LAST_UPDATED = "December 12, 2026";

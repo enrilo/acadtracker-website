@@ -196,8 +196,8 @@ export default function PrivacyContent() {
         <LegalTable
           head={["Provider", "Purpose"]}
           rows={[
-            ["Supabase", "Database and storage of uploaded documents and photos (both hosted in Mumbai, India)"],
-            ["Our cloud hosting provider", "Running the AcadTracker application"],
+            ["Supabase", "Database and storage of uploaded documents and photos (both hosted in India)"],
+            ["DigitalOcean", "Hosting and running the AcadTracker application and website (servers in India)"],
             ["Zoho", "Sending emails (login codes, notices), receiving messages sent through our contact form (Zoho Forms, stored in India) and setting up walkthrough calls booked on our website"],
             ["Google (Tag Manager and Analytics)", "Website statistics, only if you accept cookies on our website"],
           ]}
@@ -213,8 +213,8 @@ export default function PrivacyContent() {
       <Section title="Where Data Is Stored" icon={ICONS.globe}>
         <p>
           The AcadTracker database, which holds every record, and all uploaded documents and photos are hosted in{" "}
-          <strong>India (Mumbai)</strong>. We are moving our remaining hosting to a provider in India, and will update this section
-          when that is complete.
+          <strong>India</strong>. The AcadTracker application and website are hosted on <strong>DigitalOcean</strong> servers
+          in <strong>India</strong>.
           Website statistics, collected only if you accept cookies on our website, are processed by Google and may be stored outside
           India.
           We do not transfer personal data to any country restricted by the Central Government under section 16 of the DPDP Act. If

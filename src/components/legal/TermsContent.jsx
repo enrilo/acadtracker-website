@@ -97,6 +97,7 @@ export default function TermsContent() {
           <li><strong>You own your data.</strong> You give Enrilo a limited licence to store, process and display it solely to provide the Service and as described in the Data Processing Agreement.</li>
           <li><strong>No behavioural tracking.</strong> We do not use any data in AcadTracker, of students, leads or employees, for behavioural tracking, profiling or targeted advertising, and we do not sell personal data.</li>
           <li><strong>You control your data while subscribed.</strong> While your subscription is active, only you and your Users decide what data to keep and can create, change or delete it. Enrilo will not change or delete your data, except to set up your account at your request, on your written instruction (which we record), or where the law requires it.</li>
+          <li><strong>Hosted in India.</strong> The Service is hosted in India: the AcadTracker application and website run on DigitalOcean servers in India, and your data and uploaded files are stored in India, as described in our Privacy Policy.</li>
           <li><strong>Export at any time.</strong> Master admins and admins with write access can download their data from Data Export at any time: every record as Excel files, plus all uploaded documents, in one ZIP file, limited to the branches assigned to them.</li>
         </Bullets>
       </Section>
@@ -123,6 +124,15 @@ export default function TermsContent() {
         </p>
       </Section>
 
+      <Section title="Cancellation and Refunds" icon={ICONS.clipboard}>
+        <Bullets>
+          <li><strong>How to cancel.</strong> To cancel your subscription, a master admin of your consultancy must email us (see Contact Us) asking to cancel and giving the reason for cancelling.</li>
+          <li><strong>Access until the plan ends.</strong> After you cancel, your Users keep full access to the Service until the last day of your current plan.</li>
+          <li><strong>After the plan ends.</strong> From the day after the plan ends, access is withdrawn under the offboarding schedule in &ldquo;Ending the Subscription: Offboarding and Deletion&rdquo; below.</li>
+          <li><strong>No refunds.</strong> Fees already paid are not refundable. We do not give full or partial refunds on cancellation, including for any unused part of your plan.</li>
+        </Bullets>
+      </Section>
+
       <Section title="Security" icon={ICONS.lock}>
         <p>We protect the Service and your data with appropriate technical and organisational measures, including:</p>
         <Bullets>
@@ -142,8 +152,8 @@ export default function TermsContent() {
 
       <Section title="Ending the Subscription: Offboarding and Deletion" icon={ICONS.x}>
         <p>
-          <strong>Offboarding starts</strong> when your plan ends without renewal, or on the date you ask us in writing to end your
-          account. Days are counted from the day after the plan ends (or from the day offboarding starts):
+          Whether you <strong>cancel</strong> your subscription or simply <strong>do not renew</strong> it, <strong>offboarding starts
+          only after your plan ends</strong>. Until then, your Users keep full access. Days are counted from the day after the plan ends:
         </p>
         <LegalTable
           head={["Days", "What happens"]}
