@@ -2,6 +2,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import Analytics from "@/components/Analytics";
 import BookingProvider from "@/components/booking/BookingProvider";
 import favicon from "@/assets/images/svg/a-logo-transparent.svg";
@@ -156,6 +157,7 @@ export default function RootLayout({ children }) {
           </main>
 
           <Footer />
+          <WhatsAppButton />
           <CookieConsent />
         </BookingProvider>
         <Analytics />
