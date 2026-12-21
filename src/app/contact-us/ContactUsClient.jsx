@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import Select from "react-select";
 import { TextField } from "@mui/material";
 import LinkedinIcon from "@/components/icons/LinkedinIcon";
@@ -57,9 +56,9 @@ function validate({ firstName, lastName, countryCode, phoneDigits, email, messag
   return errors;
 }
 
-export default function ContactUsClient() {
-  const searchParams = useSearchParams();
-  const plan = searchParams.get("plan");
+// `plan` (from ?plan=..., e.g. "trial" or "regular") is read on the server
+// by page.jsx and passed in, so the whole page is in the server-rendered HTML.
+export default function ContactUsClient({ plan = null }) {
   const subject = PLAN_SUBJECT[plan] || "";
 
   const submittingRef = useRef(false);

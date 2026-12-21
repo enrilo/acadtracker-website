@@ -3,8 +3,8 @@ import { ListChecks, Bell, FolderClock, FileCheck2, ShieldCheck, Lock, Stamp, Gi
 import { pageMetadata } from "@/lib/seo-config";
 
 export const metadata = pageMetadata({
-  title: "Features - Student Management, Visa Applications, Documents & Follow-Ups",
-  description: "See how AcadTracker handles student management, visa applications for students and visa-only clients, application tracking, document storage, and smart follow-ups in one platform built for education consultancies.",
+  title: "Features: Student, Visa & Document Management",
+  description: "Student management, visa applications, document storage, application tracking and smart follow-ups in one platform built for education consultancies.",
   path: "/features",
 });
 

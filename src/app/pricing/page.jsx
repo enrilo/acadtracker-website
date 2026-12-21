@@ -7,8 +7,8 @@ import { PAGE_UPDATED, formatPageDate } from "@/lib/page-dates";
 // No price in the description: it is the same for every country, and
 // visitors in India must see only INR while everyone else sees only USD.
 export const metadata = pageMetadata({
-  title: "Pricing - Simple Plans for Educational Consultancies",
-  description: "Transparent pricing for AcadTracker's consultancy management software. Try it free for 1 month with no payment details, then choose Lite, Regular with unlimited students and storage, or a custom Enterprise plan.",
+  title: "Pricing & Plans for Education Consultancies",
+  description: "AcadTracker plans for education consultancies: Lite, Regular and Enterprise. Try it free for 1 month, with no card or payment details needed.",
   path: "/pricing",
 });
 

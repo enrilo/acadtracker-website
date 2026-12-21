@@ -5,7 +5,7 @@
 export const SITE_URL = "https://www.acadtracker.com";
 export const SITE_NAME = "AcadTracker";
 export const DEFAULT_TITLE =
-  "AcadTracker - Consultancy Management Software for Education Consultants";
+  "Education Consultancy Management Software | AcadTracker";
 export const DEFAULT_DESCRIPTION =
   "AcadTracker is the all-in-one platform for educational consultancies. Track students, visa applications, documents, and follow-ups in one place, and stop running your consultancy out of spreadsheets.";
 

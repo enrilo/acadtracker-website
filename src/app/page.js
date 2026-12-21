@@ -6,9 +6,9 @@ import TrackedLink from "@/components/TrackedLink";
 import edmissionLogo from "@/assets/images/clients/edmission-consulting-logo.png";
 
 export const metadata = pageMetadata({
-  title: { absolute: "AcadTracker | Consultancy Management Software Built for Education Consultants" },
+  title: { absolute: "Education Consultancy Management Software | AcadTracker" },
   description:
-    "Run your entire education consultancy from one platform. Track students, visa applications, documents, and follow-ups without spreadsheets or missed deadlines. Try it free for 1 month.",
+    "Run your education consultancy in one place. Track students, visa applications, documents and follow-ups without spreadsheets. Try it free for 1 month.",
   path: "/",
 });
 

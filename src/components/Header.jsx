@@ -117,10 +117,10 @@ export default function Header() {
             Privacy Policy
           </Link>
           <Link
-            href="/terms-and-conditions"
+            href="/terms-of-service"
             className="rounded-lg px-3 py-3 text-sm text-muted"
           >
-            Terms &amp; Conditions
+            Terms of Service
           </Link>
           <BookWalkthroughButton
             location="header_mobile"

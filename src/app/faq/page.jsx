@@ -8,7 +8,7 @@ import { PAGE_UPDATED, formatPageDate } from "@/lib/page-dates";
 
 export const metadata = pageMetadata({
   title: "FAQ - Frequently Asked Questions",
-  description: "Answers to common questions about AcadTracker: what it does, the 1-month free trial, plans and pricing, extra users, free data migration, billing, cancellation, and how student data is secured and stored in India.",
+  description: "Answers about AcadTracker: features, the 1-month free trial, plans and pricing, billing, cancellation, and how student data is kept secure in India.",
   path: "/faq",
 });
 

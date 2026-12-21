@@ -5,12 +5,11 @@
 // a fixed date (rather than the build time) keeps the signal trustworthy.
 export const PAGE_UPDATED = {
   "/": "2026-12-22",
-  "/features": "2026-12-21",
+  "/features": "2026-12-22",
   "/pricing": "2026-12-22",
   "/faq": "2026-12-22",
-  "/contact-us": "2026-12-21",
+  "/contact-us": "2026-12-22",
   "/privacy-policy": "2026-12-21",
-  "/terms-and-conditions": "2026-12-21",
   "/terms-of-service": "2026-12-21",
 };
 
