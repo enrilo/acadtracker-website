@@ -1,22 +1,22 @@
 import { SITE_URL } from "@/lib/seo-config";
+import { PAGE_UPDATED } from "@/lib/page-dates";
 
 export default function sitemap() {
-  // lastModified: bump a route's date when its content meaningfully changes.
-  // A fixed date (rather than the build time) keeps the signal trustworthy.
+  // Dates live in src/lib/page-dates.js (also used for "Last updated" lines).
   const routes = [
-    { path: "", priority: 1.0, changeFrequency: "weekly", lastModified: "2026-12-21" },
-    { path: "/features", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-21" },
-    { path: "/pricing", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-21" },
-    { path: "/faq", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-22" },
-    { path: "/contact-us", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-21" },
-    { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-12-21" },
-    { path: "/terms-and-conditions", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-12-21" },
-    { path: "/terms-of-service", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-12-21" },
+    { path: "", priority: 1.0, changeFrequency: "weekly" },
+    { path: "/features", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/pricing", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/faq", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/contact-us", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" },
+    { path: "/terms-and-conditions", priority: 0.3, changeFrequency: "yearly" },
+    { path: "/terms-of-service", priority: 0.3, changeFrequency: "yearly" },
   ];
 
   return routes.map((route) => ({
     url: `${SITE_URL}${route.path}`,
-    lastModified: route.lastModified,
+    lastModified: PAGE_UPDATED[route.path || "/"],
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));

@@ -7,7 +7,8 @@ import { trackEvent } from "@/lib/analytics";
 
 // `currency` ("INR" or "USD") is chosen on the server from the visitor's
 // country (src/lib/currency.js); this page never shows both.
-export default function PricingClient({ currency }) {
+// `updated` is the page's "last updated" date ({ iso, label }), from src/lib/page-dates.js.
+export default function PricingClient({ currency, updated }) {
   const [billing, setBilling] = useState("monthly");
 
   return (
@@ -93,6 +94,9 @@ export default function PricingClient({ currency }) {
         {/* Footer Note */}
         <p className="mt-10 text-sm text-muted sm:mt-12">
           No hidden fees. Cancel anytime. Free data migration on every paid plan.
+        </p>
+        <p className="mt-2 text-sm text-muted">
+          Prices last updated: <time dateTime={updated.iso}>{updated.label}</time>
         </p>
       </div>
     </div>

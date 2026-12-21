@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test src/lib/booking/slots.test.mjs"
+    "test": "node --test src/lib/booking/slots.test.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@emotion/styled": "^11.14.1",

@@ -4,6 +4,7 @@ import TrackedLink from "@/components/TrackedLink";
 import { pageMetadata } from "@/lib/seo-config";
 import { faqGroups } from "@/lib/faq";
 import { getVisitorCurrency } from "@/lib/currency";
+import { PAGE_UPDATED, formatPageDate } from "@/lib/page-dates";
 
 export const metadata = pageMetadata({
   title: "FAQ - Frequently Asked Questions",
@@ -28,10 +29,13 @@ export default async function FaqPage() {
             Everything about AcadTracker: what it does, the free trial, plans,
             billing, and how your data is kept safe.
           </p>
+          <p className="mt-4 text-sm text-muted">
+            Last updated: <time dateTime={PAGE_UPDATED["/faq"]}>{formatPageDate("/faq")}</time>
+          </p>
         </div>
       </section>
 
-      <Faq groups={faqGroups(currency)} title={null} />
+      <Faq groups={faqGroups(currency)} title={null} dateModified={PAGE_UPDATED["/faq"]} />
 
       <section className="px-4 pb-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl rounded-2xl border border-blue/20 bg-blue-light px-6 py-8 text-center">

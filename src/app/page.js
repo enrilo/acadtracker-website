@@ -1,11 +1,8 @@
-import Link from "next/link";
 import Image from "next/image";
 import { FileCheck2, Bell, FolderClock, ListChecks, CircleCheck, Clock } from "lucide-react";
 import { pageMetadata } from "@/lib/seo-config";
 import BookWalkthroughButton from "@/components/booking/BookWalkthroughButton";
 import TrackedLink from "@/components/TrackedLink";
-import Faq from "@/components/Faq";
-import { HOME_FAQS } from "@/lib/faq";
 import edmissionLogo from "@/assets/images/clients/edmission-consulting-logo.png";
 
 export const metadata = pageMetadata({
@@ -81,9 +78,10 @@ export default function Home() {
               <br className="hidden sm:block" /> One system of record.
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-lg text-slate-300 lg:mx-0">
-              AcadTracker gives your team a single, reliable place to manage
-              students, documents, applications, and follow-ups, purpose-built
-              for how educational consultancies actually work.
+              AcadTracker is consultancy management software for education and
+              study-abroad consultancies: one place to manage students,
+              university and visa applications, documents, and follow-ups,
+              purpose-built for how consultancies actually work.
             </p>
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
               <BookWalkthroughButton location="hero" className="rounded-lg bg-blue px-7 py-3.5 text-center font-semibold text-white shadow-lg shadow-blue/30 transition hover:bg-blue-dark" />
@@ -260,20 +258,8 @@ export default function Home() {
 
           <div className="mt-10 flex flex-wrap justify-center gap-6">
             {CLIENTS.map((client) => (
-              <a
-                key={client.name}
-                href={client.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${client.name} (opens in a new tab)`}
-                className="card-lift flex w-full max-w-sm flex-col items-center rounded-xl border border-slate-line bg-white p-6 sm:p-8"
-              >
-                <Image
-                  src={client.logo}
-                  alt={`${client.name} logo`}
-                  className="h-auto w-full max-w-[260px]"
-                  sizes="260px"
-                />
+              <a key={client.name} href={client.url} target="_blank" rel="noopener noreferrer" aria-label={`${client.name} (opens in a new tab)`} className="card-lift flex w-full max-w-sm flex-col items-center rounded-xl border border-slate-line bg-white p-6 sm:p-8">
+                <Image src={client.logo} alt={`${client.name} logo`} className="h-auto w-full max-w-65" sizes="260px"/>
                 <p className="mt-5 font-semibold text-ink">{client.name}</p>
                 <p className="mt-2 text-sm text-muted">{client.description}</p>
                 <p className="mt-3 font-mono text-[11px] uppercase tracking-wider text-muted">
@@ -287,17 +273,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="divider-perforated" />
-      </div>
-
-      <Faq faqs={HOME_FAQS} />
-      <p className="-mt-8 pb-8 text-center sm:-mt-12">
-        <Link href="/faq" className="font-semibold text-blue hover:underline">
-          See all FAQs, including plans and pricing &rarr;
-        </Link>
-      </p>
 
       {/* FINAL CTA */}
       <section className="px-4 py-20 sm:px-6 sm:py-24 lg:px-8">

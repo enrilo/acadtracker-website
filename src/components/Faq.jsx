@@ -6,12 +6,14 @@ import { ChevronDown } from "lucide-react";
 // Use it at most once per page: a page may have only one FAQPage.
 //
 // Pass either `faqs` (one list) or `groups` ([{ title, faqs }], shown as
-// titled sections). Pass `title={null}` when the page has its own heading.
-export default function Faq({ faqs, groups, title = "Frequently Asked Questions" }) {
+// titled sections). Pass `title={null}` when the page has its own heading,
+// and `dateModified` (YYYY-MM-DD) to tell search engines when it last changed.
+export default function Faq({ faqs, groups, title = "Frequently Asked Questions", dateModified }) {
   const sections = groups ?? [{ title: null, faqs }];
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    ...(dateModified && { dateModified }),
     mainEntity: sections.flatMap((section) => section.faqs).map(({ question, answer }) => ({
       "@type": "Question",
       name: question,

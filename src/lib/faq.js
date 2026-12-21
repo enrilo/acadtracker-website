@@ -1,4 +1,4 @@
-// FAQ content for the home page and the /faq page. Rendered as visible text and
+// FAQ content for the /faq page. Rendered as visible text and
 // as schema.org FAQPage structured data (src/components/Faq.jsx), so search
 // engines and AI assistants read the same answers visitors do.
 //
@@ -35,7 +35,8 @@ const MOBILE_FAQ = {
   ],
 };
 
-export const HOME_FAQS = [
+// General questions about the product.
+const GENERAL_FAQS = [
   {
     question: "What is AcadTracker?",
     answer: [
@@ -98,10 +99,10 @@ export const HOME_FAQS = [
 /**
  * Every FAQ for the /faq page, grouped into sections, with prices in the
  * visitor's currency. Groups pick questions by their exact text from
- * HOME_FAQS and pricingFaqs(), so each answer is written only once.
+ * GENERAL_FAQS and pricingFaqs(), so each answer is written only once.
  */
 export function faqGroups(currency) {
-  const all = new Map([...HOME_FAQS, ...pricingFaqs(currency)].map((faq) => [faq.question, faq]));
+  const all = new Map([...GENERAL_FAQS, ...pricingFaqs(currency)].map((faq) => [faq.question, faq]));
   const pick = (questions) => questions.map((question) => {
     const faq = all.get(question);
     if (!faq) throw new Error(`FAQ not found: ${question}`);

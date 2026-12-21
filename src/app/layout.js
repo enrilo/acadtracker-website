@@ -6,7 +6,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import Analytics from "@/components/Analytics";
 import BookingProvider from "@/components/booking/BookingProvider";
 import favicon from "@/assets/images/svg/a-logo-transparent.svg";
-import { planOffers } from "@/lib/plans";
+import { planOffers, CORE_FEATURES } from "@/lib/plans";
 import { SITE_URL, SITE_NAME, DEFAULT_TITLE, DEFAULT_DESCRIPTION, SITE_KEYWORDS, OG_IMAGE, PRODUCT_LOGO, PARENT_COMPANY, LINKEDIN, THEME_COLOR } from "@/lib/seo-config";
 
 export const viewport = {
@@ -83,6 +83,11 @@ const parentOrganizationJsonLd = {
   logo: PARENT_COMPANY.logo,
   email: PARENT_COMPANY.email,
   ...(LINKEDIN.company && { sameAs: [LINKEDIN.company] }),
+  founder: LINKEDIN.founders.map((founder) => ({
+    "@type": "Person",
+    name: founder.name,
+    ...(founder.url && { sameAs: [founder.url] }),
+  })),
   address: {
     "@type": "PostalAddress",
     addressLocality: PARENT_COMPANY.location.city,
@@ -107,6 +112,33 @@ const brandOrganizationJsonLd = {
   description: DEFAULT_DESCRIPTION,
   ...(LINKEDIN.product && { sameAs: [LINKEDIN.product] }),
   parentOrganization: { "@id": `${PARENT_COMPANY.url}/#organization` },
+  // How to reach the team; the contact form is the main route for sales and support.
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: PARENT_COMPANY.email,
+      url: `${SITE_URL}/contact-us`,
+      areaServed: "Worldwide",
+      availableLanguage: ["English"],
+    }, {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: PARENT_COMPANY.email,
+      url: `${SITE_URL}/contact-us`,
+      areaServed: "Worldwide",
+      availableLanguage: ["English"],
+    },
+  ],
+  // Topics AcadTracker is an authority on; helps AI assistants match it to questions.
+  knowsAbout: [
+    "Education consultancy management",
+    "Study abroad consultancy software",
+    "Student management systems",
+    "Student visa application tracking",
+    "University application tracking",
+    "Education agent CRM",
+  ],
 };
 
 const websiteJsonLd = {
@@ -128,6 +160,12 @@ const softwareApplicationJsonLd = {
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   description: DEFAULT_DESCRIPTION,
+  featureList: [
+    "Student Management",
+    "Document Storage",
+    ...CORE_FEATURES,
+    "Data Export to Excel",
+  ],
   offers: planOffers(),
   brand: { "@id": `${SITE_URL}/#organization` },
   publisher: { "@id": `${PARENT_COMPANY.url}/#organization` },

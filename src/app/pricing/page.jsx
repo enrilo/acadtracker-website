@@ -1,7 +1,8 @@
 import PricingClient from "./PricingClient";
-import { pageMetadata, SITE_NAME, PRODUCT_LOGO, OG_IMAGE } from "@/lib/seo-config";
+import { pageMetadata, SITE_URL, SITE_NAME, PRODUCT_LOGO, OG_IMAGE } from "@/lib/seo-config";
 import { planOffers } from "@/lib/plans";
 import { getVisitorCurrency } from "@/lib/currency";
+import { PAGE_UPDATED, formatPageDate } from "@/lib/page-dates";
 
 // No price in the description: it is the same for every country, and
 // visitors in India must see only INR while everyone else sees only USD.
@@ -24,6 +25,17 @@ const pricingJsonLd = {
   offers: planOffers(),
 };
 
+// Tells search engines and AI assistants how current these prices are.
+const pricingPageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${SITE_URL}/pricing#webpage`,
+  url: `${SITE_URL}/pricing`,
+  name: `${SITE_NAME} Pricing`,
+  dateModified: PAGE_UPDATED["/pricing"],
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+};
+
 export default async function PricingPage() {
   // Reading the visitor's country makes this page render per request.
   const currency = await getVisitorCurrency();
@@ -32,9 +44,9 @@ export default async function PricingPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([pricingJsonLd, pricingPageJsonLd]) }}
       />
-      <PricingClient currency={currency} />
+      <PricingClient currency={currency} updated={{ iso: PAGE_UPDATED["/pricing"], label: formatPageDate("/pricing") }} />
     </>
   );
 }
