@@ -2,7 +2,7 @@
 // Everything else (metadataBase, canonical URLs, sitemap, robots, OG tags)
 // is derived from this file, so this is the only place you need to edit.
 
-export const SITE_URL = "https://acadtracker.com";
+export const SITE_URL = "https://www.acadtracker.com";
 export const SITE_NAME = "AcadTracker";
 export const DEFAULT_TITLE =
   "AcadTracker - Consultancy Management Software for Education Consultants";
