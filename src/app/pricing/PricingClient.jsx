@@ -23,10 +23,10 @@ export default function PricingClient({ currency }) {
           Enterprise.
         </p>
 
-        {/* Pricing FAQs: near the top so it's easy to find */}
-        <Link href="/pricing/faq" onClick={() => trackEvent("pricing_faq_click", { location: "pricing_header" })} className="mx-auto mt-5 inline-flex items-center gap-2 rounded-xl border sm:rounded-full border-blue/30 bg-white px-5 py-2.5 font-semibold text-blue shadow-sm transition hover:border-blue hover:bg-blue-light">
+        {/* FAQ link: near the top so it's easy to find */}
+        <Link href="/faq" onClick={() => trackEvent("pricing_faq_click", { location: "pricing_header" })} className="mx-auto mt-5 inline-flex items-center gap-2 rounded-xl border sm:rounded-full border-blue/30 bg-white px-5 py-2.5 font-semibold text-blue shadow-sm transition hover:border-blue hover:bg-blue-light">
           <CircleHelp size={18} aria-hidden="true" />
-          Questions about plans, the free trial or billing? Read the pricing FAQs
+          Questions about plans, the free trial or billing? Read the FAQs
           <ArrowRight size={16} aria-hidden="true" />
         </Link>
 

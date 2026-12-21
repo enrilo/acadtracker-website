@@ -11,12 +11,14 @@ const COLUMNS = [
     links: [
       { href: "/features", label: "Features" },
       { href: "/pricing", label: "Pricing", event: "view_pricing_click" },
-      { href: "/pricing/faq", label: "Pricing FAQs" },
     ],
   },
   {
     heading: "Company",
-    links: [{ href: "/contact-us", label: "Contact Us", event: "contact_click" }],
+    links: [
+      { href: "/faq", label: "FAQ" },
+      { href: "/contact-us", label: "Contact Us", event: "contact_click" },
+    ],
   },
   {
     heading: "Legal",

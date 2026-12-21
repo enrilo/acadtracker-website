@@ -77,7 +77,7 @@ Web app that works in any browser on desktop, tablet or phone. Mobile apps for i
 - [Home](${SITE_URL}/): overview and FAQ
 - [Features](${SITE_URL}/features): full feature list
 - [Pricing](${SITE_URL}/pricing): plans and add-ons
-- [Pricing FAQs](${SITE_URL}/pricing/faq): free trial, offers, billing, taxes, plan limits and cancellation
+- [FAQ](${SITE_URL}/faq): what AcadTracker does, free trial, plans and pricing, billing, cancellation, data and security
 - [Contact us](${SITE_URL}/contact-us): book a walkthrough, start a free trial or ask about Enterprise
 - [Privacy Policy](${SITE_URL}/privacy-policy)
 - [Terms of Service](${SITE_URL}/terms-of-service)

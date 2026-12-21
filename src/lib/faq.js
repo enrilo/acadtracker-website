@@ -1,4 +1,4 @@
-// FAQ content for the home and pricing pages. Rendered as visible text and
+// FAQ content for the home page and the /faq page. Rendered as visible text and
 // as schema.org FAQPage structured data (src/components/Faq.jsx), so search
 // engines and AI assistants read the same answers visitors do.
 //
@@ -95,8 +95,69 @@ export const HOME_FAQS = [
   },
 ];
 
-/** Pricing-page FAQs, with every price in the visitor's currency. */
-export function pricingFaqs(currency) {
+/**
+ * Every FAQ for the /faq page, grouped into sections, with prices in the
+ * visitor's currency. Groups pick questions by their exact text from
+ * HOME_FAQS and pricingFaqs(), so each answer is written only once.
+ */
+export function faqGroups(currency) {
+  const all = new Map([...HOME_FAQS, ...pricingFaqs(currency)].map((faq) => [faq.question, faq]));
+  const pick = (questions) => questions.map((question) => {
+    const faq = all.get(question);
+    if (!faq) throw new Error(`FAQ not found: ${question}`);
+    return faq;
+  });
+
+  return [
+    {
+      title: "About AcadTracker",
+      faqs: pick([
+        "What is AcadTracker?",
+        "Who is AcadTracker for?",
+        "What can I manage in AcadTracker?",
+        "Can AcadTracker handle visa-only clients?",
+        "How is AcadTracker different from a generic CRM or Excel?",
+        "Is there a mobile app?",
+        "Can consultancies outside India use AcadTracker?",
+      ]),
+    }, {
+      title: "Free Trial & Getting Started",
+      faqs: pick([
+        "Is there a free trial?",
+        "What happens when the free trial ends?",
+        "Do you help move our existing data into AcadTracker?",
+      ]),
+    }, {
+      title: "Plans & Pricing",
+      faqs: pick([
+        "How much does AcadTracker cost?",
+        "What's the difference between Lite and Regular?",
+        "Which features are included in every plan?",
+        "Is there a discount for annual billing?",
+        `What is the "${offerName}" offer?`,
+        "Can I add more users?",
+        "What's the difference between a master admin and a user?",
+        "What if we have more than 500 students on Lite?",
+        "How do I get an Enterprise quote?",
+      ]),
+    }, {
+      title: "Billing & Cancellation",
+      faqs: pick([
+        "Are taxes included in the prices?",
+        "Can I cancel, and what happens to my data?",
+      ]),
+    }, {
+      title: "Data & Security",
+      faqs: pick([
+        "Is student data secure, and where is it stored?",
+        "Can I export my data?",
+      ]),
+    },
+  ];
+}
+
+// Pricing questions, with every price in the visitor's currency.
+function pricingFaqs(currency) {
   const fmt = (amount) => formatPrice(amount, currency);
   const taxes = currency === "INR" ? "exclude GST" : "exclude applicable taxes";
   const user = ADD_ONS.find((addOn) => addOn.id === "user");

@@ -293,6 +293,11 @@ export default function Home() {
       </div>
 
       <Faq faqs={HOME_FAQS} />
+      <p className="-mt-8 pb-8 text-center sm:-mt-12">
+        <Link href="/faq" className="font-semibold text-blue hover:underline">
+          See all FAQs, including plans and pricing &rarr;
+        </Link>
+      </p>
 
       {/* FINAL CTA */}
       <section className="px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
