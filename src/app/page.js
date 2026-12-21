@@ -4,12 +4,14 @@ import { FileCheck2, Bell, FolderClock, ListChecks, CircleCheck, Clock } from "l
 import { pageMetadata } from "@/lib/seo-config";
 import BookWalkthroughButton from "@/components/booking/BookWalkthroughButton";
 import TrackedLink from "@/components/TrackedLink";
+import Faq from "@/components/Faq";
+import { HOME_FAQS } from "@/lib/faq";
 import edmissionLogo from "@/assets/images/clients/edmission-consulting-logo.png";
 
 export const metadata = pageMetadata({
   title: { absolute: "AcadTracker | Consultancy Management Software Built for Education Consultants" },
   description:
-    "Run your entire education consultancy from one platform. Track students, visa applications, documents, and follow-ups without spreadsheets, sticky notes, or missed deadlines.",
+    "Run your entire education consultancy from one platform. Track students, visa applications, documents, and follow-ups without spreadsheets or missed deadlines. Try it free for 1 month.",
   path: "/",
 });
 
@@ -286,6 +288,12 @@ export default function Home() {
         </div>
       </section>
 
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="divider-perforated" />
+      </div>
+
+      <Faq faqs={HOME_FAQS} />
+
       {/* FINAL CTA */}
       <section className="px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
         <div className="surface-navy mx-auto max-w-5xl rounded-2xl border border-white/10 px-6 py-14 text-center shadow-xl shadow-ink/20 sm:px-12 sm:py-16">
@@ -294,10 +302,14 @@ export default function Home() {
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-slate-300">
             See how AcadTracker brings structure, accountability, and speed
-            to your day-to-day operations.
+            to your day-to-day operations. Try it free for 1 month, with no
+            card or payment details needed.
           </p>
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
             <BookWalkthroughButton location="closing_section" className="rounded-lg bg-white px-7 py-3.5 text-center font-semibold text-ink transition hover:bg-slate-100" />
+            <TrackedLink href="/contact-us?plan=trial" event="plan_cta_click" eventParams={{ plan: "trial", cta: "start_trial", location: "closing_section" }} className="rounded-lg border border-white/25 bg-white/5 px-7 py-3.5 text-center font-semibold text-white transition hover:bg-white/10">
+              Start Free Trial
+            </TrackedLink>
           </div>
         </div>
       </section>

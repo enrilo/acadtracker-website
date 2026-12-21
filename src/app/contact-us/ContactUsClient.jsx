@@ -31,12 +31,14 @@ const EMAIL_RE = /^[\w]([\w\-.+&'/]*)@([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9]
 const fieldSx = { minHeight: "56px", "& .MuiFormLabel-asterisk": { color: "red" } };
 
 const PLAN_INTRO = {
+  trial: "I'd like to start the free 1-month trial of AcadTracker for my consultancy.\n\n",
   enterprise: "I'm interested in the Enterprise plan and would like to discuss pricing and requirements for my team.\n\n",
   regular: "I'm interested in getting started with the Regular plan.\n\n",
   lite: "I'm interested in getting started with the Lite plan.\n\n",
 };
 
 const PLAN_SUBJECT = {
+  trial: "Start Your Free Trial",
   enterprise: "Enterprise Plan Inquiry",
   regular: "Regular Plan Inquiry",
   lite: "Lite Plan Inquiry",
@@ -177,6 +179,7 @@ export default function ContactUsClient() {
               <p className="mt-2 text-sm text-muted sm:text-base">
                 {
                   plan === "enterprise" ? "Tell us about your team and we'll get back to you with a custom quote."
+                  : plan === "trial" ? "Tell us a bit about your consultancy and we'll set up your free 1-month trial. No card or payment details needed."
                   : "Questions, a demo, or just curious? Tell us a bit about your consultancy and we'll take it from there."
                 }
               </p>

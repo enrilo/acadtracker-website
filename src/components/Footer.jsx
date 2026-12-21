@@ -11,6 +11,7 @@ const COLUMNS = [
     links: [
       { href: "/features", label: "Features" },
       { href: "/pricing", label: "Pricing", event: "view_pricing_click" },
+      { href: "/pricing/faq", label: "Pricing FAQs" },
     ],
   },
   {

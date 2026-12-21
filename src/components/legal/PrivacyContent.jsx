@@ -36,7 +36,7 @@ export default function PrivacyContent() {
           AcadTracker, under our Data Processing Agreement with the consultancy.
         </p>
         <p>
-          While a consultancy&apos;s subscription is active, <strong>only the consultancy decides what to add, change, keep or delete</strong>.
+          While a consultancy&apos;s free trial or subscription is active, <strong>only the consultancy decides what to add, change, keep or delete</strong>.
           Enrilo staff do not view, change or delete its data, except to set up the account or when the consultancy asks us to in
           writing, and every such action is recorded.
         </p>
@@ -61,6 +61,7 @@ export default function PrivacyContent() {
             [<strong key="c">Consultancy employees</strong>, "Contact details, position, branches; address and emergency contact; bank, salary, PF/ESI and tax details; identity documents"],
             [<strong key="d">Users&apos; account data</strong>, "Name, work email, phone, role, branch and permission settings, encrypted password, login and session records, data export records"],
             [<strong key="e">Customer and billing data</strong>, "Consultancy name, GST number, address, branch details, plan, invoices and payments"],
+            [<strong key="t">Trial eligibility records</strong>, "Consultancy name, GST number (if any), and the email address and phone number used for a free trial"],
             [<strong key="f">Website enquiries and walkthrough bookings</strong>, "Name, phone number, email address and message sent through our contact form, and the page it was sent from; name, email address, message and chosen time when you book a walkthrough call"],
             [<strong key="h">Website statistics</strong>, "Only if you accept cookies on our website: pages visited, how you found us, browser, device, approximate location and button clicks (see below)"],
             [<strong key="g">Information collected automatically</strong>, "IP address, browser and device details, activity records and server logs (see the next section)"],
@@ -80,8 +81,14 @@ export default function PrivacyContent() {
             misuse and security incidents. They are kept for 1 year and cannot be changed or deleted.
           </li>
           <li>
-            <strong>Server logs.</strong> Our hosting provider records technical logs of requests to our servers, which can include
-            IP addresses. These are kept for a short time for running and securing the service.
+            <strong>Server logs.</strong> Our hosting providers (DigitalOcean for the app, Vercel for our website) record technical
+            logs of requests to our servers, which can include IP addresses. These are kept for a short time for running and securing
+            the service.
+          </li>
+          <li>
+            <strong>Country for pricing.</strong> When you open the pricing pages on our website, our hosting provider works out your
+            country from your IP address so that we show prices in the right currency (Indian rupees in India, US dollars elsewhere).
+            We use it only to choose the currency and do not store it.
           </li>
           <li>
             <strong>Opening documents and photos.</strong> Uploaded files are opened through short-lived secure links served directly
@@ -163,7 +170,8 @@ export default function PrivacyContent() {
           <li>answer website enquiries and arrange walkthrough calls booked on our website;</li>
           <li>understand how visitors use our website, if they accept cookies, so we can improve it;</li>
           <li>support customers and resolve issues;</li>
-          <li>bill customers and keep accounts; and</li>
+          <li>bill customers and keep accounts;</li>
+          <li>check whether a consultancy is eligible for the free trial and the introductory annual offer, which are only for consultancies new to AcadTracker; and</li>
           <li>comply with law.</li>
         </Bullets>
         <p>
@@ -175,7 +183,7 @@ export default function PrivacyContent() {
       <Section title="Legal Basis" icon={ICONS.clipboard}>
         <Bullets>
           <li><strong>Data we process for consultancies:</strong> each consultancy is responsible for its legal basis, usually the consent of the people concerned and, for children, verifiable parental consent. AcadTracker lets consultancies record each person&apos;s consent and when it was given or withdrawn.</li>
-          <li><strong>Account, billing, activity and enquiry data:</strong> we rely on your consent and on legitimate uses permitted by the DPDP Act, such as performing our contract with the consultancy, keeping the service secure and meeting legal obligations.</li>
+          <li><strong>Account, billing, trial eligibility, activity and enquiry data:</strong> we rely on your consent and on legitimate uses permitted by the DPDP Act, such as performing our contract with the consultancy, keeping the service secure and meeting legal obligations.</li>
           <li><strong>Website statistics:</strong> your consent, given by clicking Accept on the cookie banner. You can withdraw it at any time (see Cookies and Browser Storage).</li>
         </Bullets>
       </Section>
@@ -197,7 +205,8 @@ export default function PrivacyContent() {
           head={["Provider", "Purpose"]}
           rows={[
             ["Supabase", "Database and storage of uploaded documents and photos (both hosted in India)"],
-            ["DigitalOcean", "Hosting and running the AcadTracker application and website (servers in India)"],
+            ["DigitalOcean", "Hosting and running the AcadTracker application (servers in India)"],
+            ["Vercel", "Hosting our public website, acadtracker.com, including its contact and walkthrough booking pages (global network; may process data outside India)"],
             ["Zoho", "Sending emails (login codes, notices), receiving messages sent through our contact form (Zoho Forms, stored in India) and setting up walkthrough calls booked on our website"],
             ["Google (Tag Manager and Analytics)", "Website statistics, only if you accept cookies on our website"],
           ]}
@@ -213,8 +222,11 @@ export default function PrivacyContent() {
       <Section title="Where Data Is Stored" icon={ICONS.globe}>
         <p>
           The AcadTracker database, which holds every record, and all uploaded documents and photos are hosted in{" "}
-          <strong>India</strong>. The AcadTracker application and website are hosted on <strong>DigitalOcean</strong> servers
+          <strong>India</strong>. The AcadTracker application is hosted on <strong>DigitalOcean</strong> servers
           in <strong>India</strong>.
+          Our public website, acadtracker.com, is hosted separately by <strong>Vercel</strong>, whose servers may be outside India. It
+          does not hold any consultancy&apos;s data; walkthrough booking details sent through it pass through Vercel&apos;s servers on
+          their way to Zoho.
           Website statistics, collected only if you accept cookies on our website, are processed by Google and may be stored outside
           India.
           We do not transfer personal data to any country restricted by the Central Government under section 16 of the DPDP Act. If
@@ -226,12 +238,13 @@ export default function PrivacyContent() {
         <LegalTable
           head={["Data", "How long"]}
           rows={[
-            ["Data held for a consultancy", "While its subscription is active. When it ends: 30 days read-only (to allow download), then suspension, then permanent deletion on day 60, after which a certificate of deletion is sent. No backups are kept."],
+            ["Data held for a consultancy", "While its free trial or subscription is active. When it ends: 30 days read-only (to allow download), then suspension, then permanent deletion on day 60, after which a certificate of deletion is sent. No backups are kept."],
             ["Records a consultancy deletes during its subscription", "Deleted when the consultancy deletes them."],
             ["Consent records", "Kept with the person's record, and deleted with it."],
             ["Activity records (who did what, IP address, device)", "1 year from each entry, then deleted automatically. Kept for that year even after a consultancy's other data is deleted, as the DPDP Rules and CERT-In Directions require."],
             ["Data export log", "1 year from each download"],
             ["Customer account and branch details, invoices", "8 years (tax law)"],
+            ["Trial eligibility records", "3 years after the free trial ends, then deleted. Used only to check eligibility for the free trial and introductory offer"],
             ["Deletion records (counts only)", "8 years"],
             ["Secure download links", "Deleted 30 days after they expire"],
             ["Website enquiries and walkthrough bookings", "As long as needed to answer the enquiry or hold the call and follow up, then deleted"],

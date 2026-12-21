@@ -97,7 +97,7 @@ export default function TermsContent() {
           <li><strong>You own your data.</strong> You give Enrilo a limited licence to store, process and display it solely to provide the Service and as described in the Data Processing Agreement.</li>
           <li><strong>No behavioural tracking.</strong> We do not use any data in AcadTracker, of students, leads or employees, for behavioural tracking, profiling or targeted advertising, and we do not sell personal data.</li>
           <li><strong>You control your data while subscribed.</strong> While your subscription is active, only you and your Users decide what data to keep and can create, change or delete it. Enrilo will not change or delete your data, except to set up your account at your request, on your written instruction (which we record), or where the law requires it.</li>
-          <li><strong>Hosted in India.</strong> The Service is hosted in India: the AcadTracker application and website run on DigitalOcean servers in India, and your data and uploaded files are stored in India, as described in our Privacy Policy.</li>
+          <li><strong>Hosted in India.</strong> The Service is hosted in India: the AcadTracker application runs on DigitalOcean servers in India, and your data and uploaded files are stored in India, as described in our Privacy Policy. Our public website, acadtracker.com, is hosted separately by Vercel and does not hold your data.</li>
           <li><strong>Export at any time.</strong> Master admins and admins with write access can download their data from Data Export at any time: every record as Excel files, plus all uploaded documents, in one ZIP file, limited to the branches assigned to them.</li>
         </Bullets>
       </Section>
@@ -118,10 +118,37 @@ export default function TermsContent() {
 
       <Section title="Subscription, Fees and Renewal" icon={ICONS.bag}>
         <p>
-          The Service requires a paid subscription. Prices, billing periods, user limits and payment terms are set out in your order or
-          invoice. Fees are exclusive of GST and other applicable taxes. A plan that is not renewed by its end date ends, and the
-          offboarding schedule below begins.
+          After any free trial, the Service requires a paid subscription. Prices, billing periods, user limits and payment terms are set
+          out in your order or invoice. Fees are charged in Indian Rupees (INR) for customers in India and in US Dollars (USD) for
+          customers elsewhere, based on your billing address, and are exclusive of GST and other applicable taxes. A plan that is not
+          renewed by its end date ends, and the offboarding schedule below begins.
         </p>
+      </Section>
+
+      <Section title="Free Trial and Introductory Offer" icon={ICONS.check}>
+        <p><strong>Free trial.</strong></p>
+        <Bullets>
+          <li><strong>Who can use it.</strong> The free trial is only for new consultancies that have never had an AcadTracker account, whether a trial or a paid plan. Each consultancy can have only one trial.</li>
+          <li><strong>What you get.</strong> 1 month of the Service, counted from the day your account is created, with the limits of the Regular plan.</li>
+          <li><strong>No payment details.</strong> We do not ask for card or payment details to start a trial, and you are never charged automatically when it ends.</li>
+          <li><strong>Choosing a plan.</strong> If you choose and pay for a plan, your trial data carries over. If you choose the Lite plan, your account must be within Lite&apos;s limits (such as 500 students and 20 GB of storage) before the plan starts.</li>
+          <li><strong>If you do not choose a plan.</strong> When the trial ends, the offboarding schedule in &ldquo;Ending the Subscription: Offboarding and Deletion&rdquo; below applies, counted from the day after the trial ends. All trial data is permanently deleted on day 60.</li>
+          <li><strong>Checking eligibility.</strong> To check that a consultancy has not used AcadTracker before, we keep its name, GST number (if any), and the email address and phone number used for the trial, as described in our <Link href="/privacy-policy" className="text-[#2563EB] underline">Privacy Policy</Link>. We may refuse or end a trial if a consultancy that is not eligible tries to start one, for example under a different name or email address.</li>
+        </Bullets>
+        <p><strong>Introductory offer: 13 months for the price of 12.</strong></p>
+        <Bullets>
+          <li>A new consultancy whose first paid plan is an annual plan pays for 12 months and gets 13 months of the Service in that first term.</li>
+          <li>The offer is not available to existing customers, to consultancies that used AcadTracker before and are returning, or to consultancies that have already paid for a monthly plan.</li>
+          <li>It applies to the first annual term only. Renewals are for 12 months.</li>
+          <li>The extra month has no cash value. &ldquo;Cancellation and Refunds&rdquo; below applies to the full 13-month term.</li>
+        </Bullets>
+      </Section>
+
+      <Section title="Data Migration" icon={ICONS.refresh}>
+        <Bullets>
+          <li>Once you choose and pay for a plan, monthly or annual, we migrate your existing data from Excel or other tools into AcadTracker at no cost. Data migration is not available during the free trial.</li>
+          <li>You must have a lawful basis for all the data you ask us to migrate, as described in &ldquo;Your Responsibilities&rdquo; above. We handle it as your Data Processor, under the Data Processing Agreement.</li>
+        </Bullets>
       </Section>
 
       <Section title="Cancellation and Refunds" icon={ICONS.clipboard}>
@@ -176,7 +203,7 @@ export default function TermsContent() {
 
       <Section title="Intellectual Property" icon={ICONS.shield}>
         <Bullets>
-          <li>AcadTracker, its software, design and content (other than your data) belong to Enrilo or its licensors. You receive a non-exclusive, non-transferable right to use the Service during your subscription for your internal business purposes.</li>
+          <li>AcadTracker, its software, design and content (other than your data) belong to Enrilo or its licensors. You receive a non-exclusive, non-transferable right to use the Service during your free trial and subscription for your internal business purposes.</li>
           <li>You must not copy, modify, resell or reverse-engineer the Service.</li>
           <li>If you send us feedback, we may use it without obligation to you.</li>
         </Bullets>

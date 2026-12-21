@@ -1,11 +1,13 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { Check } from "lucide-react";
-import { PLANS, CORE_FEATURES, addOnsForPlan } from "@/lib/plans";
+import { Check, CircleHelp, ArrowRight } from "lucide-react";
+import { PLANS, CORE_FEATURES, CURRENCIES, TRIAL, INTRO_OFFER, addOnsForPlan, formatPrice, annualSavings } from "@/lib/plans";
 import { trackEvent } from "@/lib/analytics";
 
-export default function PricingClient() {
+// `currency` ("INR" or "USD") is chosen on the server from the visitor's
+// country (src/lib/currency.js); this page never shows both.
+export default function PricingClient({ currency }) {
   const [billing, setBilling] = useState("monthly");
 
   return (
@@ -20,6 +22,28 @@ export default function PricingClient() {
           Start with Lite, grow into Regular, or unlock advanced control with
           Enterprise.
         </p>
+
+        {/* Pricing FAQs: near the top so it's easy to find */}
+        <Link href="/pricing/faq" onClick={() => trackEvent("pricing_faq_click", { location: "pricing_header" })} className="mx-auto mt-5 inline-flex items-center gap-2 rounded-xl border sm:rounded-full border-blue/30 bg-white px-5 py-2.5 font-semibold text-blue shadow-sm transition hover:border-blue hover:bg-blue-light">
+          <CircleHelp size={18} aria-hidden="true" />
+          Questions about plans, the free trial or billing? Read the pricing FAQs
+          <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+
+        {/* Free trial */}
+        <div className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-4 rounded-2xl border border-blue/20 bg-blue-light px-6 py-5 text-left sm:flex-row sm:justify-between">
+          <div>
+            <p className="font-semibold text-ink">
+              Try AcadTracker free for {TRIAL.months} month. No card or payment details needed.
+            </p>
+            <p className="mt-1 text-sm text-muted">
+              Full {PLANS.find((plan) => plan.id === TRIAL.planId).name} plan for new consultancies. Choose an annual plan after and get {INTRO_OFFER.totalMonths} months for the price of {INTRO_OFFER.paidMonths}.
+            </p>
+          </div>
+          <Link href="/contact-us?plan=trial" onClick={() => trackEvent("plan_cta_click", { plan: "trial", cta: "start_trial", billing })} className="shrink-0 rounded-lg bg-blue px-6 py-3 text-center font-semibold text-white transition hover:bg-blue-dark">
+            Start Free Trial
+          </Link>
+        </div>
 
         {/* Billing Toggle */}
         <div className="mt-10 flex justify-center">
@@ -42,7 +66,7 @@ export default function PricingClient() {
         {/* Plans: one panel, split into columns */}
         <div className="mx-auto mt-14 grid max-w-md divide-y divide-slate-line overflow-hidden rounded-2xl border border-slate-line bg-white text-left shadow-lg shadow-ink/5 sm:mt-16 lg:max-w-none lg:grid-cols-3 lg:divide-x lg:divide-y-0">
           {PLANS.map((plan) => (
-            <PlanColumn key={plan.id} plan={plan} billing={billing} />
+            <PlanColumn key={plan.id} plan={plan} billing={billing} currency={currency} />
           ))}
         </div>
 
@@ -68,21 +92,18 @@ export default function PricingClient() {
 
         {/* Footer Note */}
         <p className="mt-10 text-sm text-muted sm:mt-12">
-          No hidden fees. Cancel anytime. Secure, access-controlled data.
+          No hidden fees. Cancel anytime. Free data migration on every paid plan.
         </p>
       </div>
     </div>
   );
 }
 
-function formatINR(amount) {
-  return `₹${amount.toLocaleString("en-IN")}`;
-}
-
-function PlanColumn({ plan, billing }) {
-  const { id, name, tagline, price, featured, features } = plan;
+function PlanColumn({ plan, billing, currency }) {
+  const { id, name, tagline, featured, features } = plan;
+  const price = plan.price?.[currency];
   const isAnnual = billing === "annual";
-  const savings = price ? Math.round((1 - price.annual / price.monthly) * 100) : 0;
+  const savings = price ? annualSavings(price) : 0;
 
   return (
     <div className={`relative flex flex-col p-6 sm:p-8 ${featured ? "bg-blue-light/40" : ""}`}>
@@ -104,7 +125,7 @@ function PlanColumn({ plan, billing }) {
           <>
             <p className="flex flex-wrap items-center gap-x-1">
               <span className="text-4xl font-extrabold text-ink">
-                {formatINR(isAnnual ? price.annual : price.monthly)}
+                {formatPrice(isAnnual ? price.annual : price.monthly, currency)}
               </span>
               <span className="text-muted">/month</span>
               {isAnnual && savings > 0 && (
@@ -112,11 +133,16 @@ function PlanColumn({ plan, billing }) {
               )}
             </p>
             <p className="mt-2 text-base font-semibold text-ink">
-              + GST as applicable
+              {CURRENCIES[currency].taxNote}
             </p>
             <p className="mt-0.5 text-sm text-muted">
               {isAnnual ? "Billed annually" : "Billed monthly"}
             </p>
+            {isAnnual && (
+              <p className="mt-0.5 text-sm font-medium text-blue">
+                New consultancies: {INTRO_OFFER.totalMonths} months for the price of {INTRO_OFFER.paidMonths}
+              </p>
+            )}
           </>
         ) : (
           <>
@@ -150,12 +176,12 @@ function PlanColumn({ plan, billing }) {
       </ul>
 
       {/* Add-ons available on this plan */}
-      <AddOns planId={id} isAnnual={isAnnual} />
+      <AddOns planId={id} isAnnual={isAnnual} currency={currency} />
     </div>
   );
 }
 
-function AddOns({ planId, isAnnual }) {
+function AddOns({ planId, isAnnual, currency }) {
   const addOns = addOnsForPlan(planId);
   if (addOns.length === 0) return null;
 
@@ -178,11 +204,14 @@ function AddOns({ planId, isAnnual }) {
                 <span className="font-medium text-ink">Extra {addOn.name}</span>
                 <span className="whitespace-nowrap text-ink">
                   <span className="font-semibold">
-                    {formatINR(isAnnual ? addOn.price.annual : addOn.price.monthly)}
+                    {formatPrice(isAnnual ? addOn.price[currency].annual : addOn.price[currency].monthly, currency)}
                   </span>
                   <span className="text-sm text-muted"> each/month</span>
                 </span>
               </div>
+              <p className="mt-0.5 text-right text-sm font-semibold text-ink">
+                {CURRENCIES[currency].taxNote}
+              </p>
               {max && (
                 <p className="mt-1 text-sm text-muted">
                   Up to {max} on Lite. Need more? Choose Regular.
@@ -192,7 +221,6 @@ function AddOns({ planId, isAnnual }) {
           );
         })}
       </ul>
-      <p className="mt-2 text-xs text-muted">+ GST as applicable</p>
     </div>
   );
 }
