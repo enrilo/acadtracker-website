@@ -37,8 +37,9 @@ export default function PrivacyContent() {
         </p>
         <p>
           While a consultancy&apos;s free trial or subscription is active, <strong>only the consultancy decides what to add, change, keep or delete</strong>.
-          Enrilo staff do not view, change or delete its data, except to set up the account or when the consultancy asks us to in
-          writing, and every such action is recorded.
+          Enrilo staff do not view, change or delete its students&apos;, leads&apos; or visa clients&apos; data, except to set up the
+          account or when the consultancy asks us to in writing. Enrilo staff do manage the accounts of the consultancy&apos;s users,
+          such as adding or updating a master admin. These actions are recorded.
         </p>
         <p className="bg-blue-50 border border-blue-200 text-blue-900 rounded-xl p-3">
           <strong>If you are a student, parent, lead or applicant:</strong> your consultancy controls your data in AcadTracker. Please
@@ -48,7 +49,7 @@ export default function PrivacyContent() {
         <p>
           <strong>For our customers&apos; account details, we are a Data Fiduciary.</strong> This covers the consultancy&apos;s account
           and billing details, the names, emails and phone numbers of its users, their login and activity records, and enquiries sent
-          through our website.
+          through our website. We are also a Data Fiduciary for our own staff, who have a separate privacy notice inside our staff app.
         </p>
       </Section>
 
@@ -213,6 +214,7 @@ export default function PrivacyContent() {
         />
         <Bullets>
           <li><strong>within the consultancy:</strong> users see only the data their role and branches allow. Colleagues can see each other&apos;s names, roles, branches and work contact details; an employee&apos;s private details (salary, bank, PF/ESI and tax details, identity documents, address, date of birth and emergency contact) are shown only to that employee and the admins who manage them;</li>
+          <li><strong>with Enrilo staff:</strong> they can see users&apos; names, photo, gender, date of birth, position, contact details and emergency contact, and master admins&apos; identity documents. Our staff app does not show them anyone&apos;s salary, bank, PF/ESI or tax details, or home address;</li>
           <li><strong>never with another consultancy:</strong> each consultancy&apos;s data, including its uploaded files, is kept separate;</li>
           <li><strong>when the law requires it</strong>, for example to the Data Protection Board, CERT-In or a court; or</li>
           <li><strong>in a merger or sale of our business</strong>, with the same protections continuing.</li>
@@ -247,6 +249,8 @@ export default function PrivacyContent() {
             ["Trial eligibility records", "3 years after the free trial ends, then deleted. Used only to check eligibility for the free trial and introductory offer"],
             ["Deletion records (counts only)", "8 years"],
             ["Secure download links", "Deleted 30 days after they expire"],
+            ["Requests about your data", "3 years after the request is closed"],
+            ["Our own staff's accounts", "1 year after the account is deactivated, except the owners' accounts"],
             ["Website enquiries and walkthrough bookings", "As long as needed to answer the enquiry or hold the call and follow up, then deleted"],
             ["Website statistics (Google Analytics)", "For the period set in our Google Analytics account, no longer than 14 months"],
             ["Cookies and browser storage", "See \"Cookies and Browser Storage\" above"],
@@ -259,7 +263,7 @@ export default function PrivacyContent() {
           <li>Encryption in transit (HTTPS/TLS) and at rest for uploaded documents</li>
           <li>Field-level AES-256 encryption of sensitive personal data, such as passport numbers, dates of birth, addresses, parents&apos; details, employees&apos; bank, salary and identity details, consent details, and the links to every uploaded document</li>
           <li>Each consultancy&apos;s files stored in its own area, and opened only through short-lived links after checking the user may see them</li>
-          <li>Hashed passwords and session tokens, an email code on first login, a temporary lock after repeated failed logins, and password-reset links valid for 10 minutes</li>
+          <li>Hashed passwords and session tokens, an email code on first login (and on every login for Enrilo staff), a temporary lock after repeated failed logins, and password-reset links valid for no more than 10 minutes</li>
           <li>Role-, branch- and permission-based access, checked on every request</li>
           <li>Activity records that cannot be changed or deleted, and a log of every data export</li>
           <li>Enrilo staff access to consultancy data limited and recorded</li>
@@ -286,7 +290,7 @@ export default function PrivacyContent() {
         </Bullets>
         <p>
           <strong>For data held by a consultancy</strong>, contact that consultancy. <strong>For your user account, billing, activity or
-          enquiry data</strong>, contact our Grievance Officer below. We respond within the period the DPDP Rules require. If you are not
+          enquiry data</strong>, contact our Grievance Officer below. We aim to reply within 30 days, and always within 90 days. If you are not
           satisfied, you may complain to the <strong>Data Protection Board of India</strong>.
         </p>
       </Section>
