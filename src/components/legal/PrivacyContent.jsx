@@ -263,7 +263,7 @@ export default function PrivacyContent() {
           <li>Encryption in transit (HTTPS/TLS) and at rest for uploaded documents</li>
           <li>Field-level AES-256 encryption of sensitive personal data, such as passport numbers, dates of birth, addresses, parents&apos; details, employees&apos; bank, salary and identity details, consent details, and the links to every uploaded document</li>
           <li>Each consultancy&apos;s files stored in its own area, and opened only through short-lived links after checking the user may see them</li>
-          <li>Hashed passwords and session tokens, an email code on first login (and on every login for Enrilo staff), a temporary lock after repeated failed logins, and password-reset links valid for no more than 10 minutes</li>
+          <li>Hashed passwords and session tokens, an email code on first login for consultancy users, a temporary lock after repeated failed logins, and password-reset links valid for no more than 10 minutes</li>
           <li>Role-, branch- and permission-based access, checked on every request</li>
           <li>Activity records that cannot be changed or deleted, and a log of every data export</li>
           <li>Enrilo staff access to consultancy data limited and recorded</li>
